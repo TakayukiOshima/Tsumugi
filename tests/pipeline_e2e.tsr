@@ -14,7 +14,7 @@ pub fn toolchain() -> Toolchain {
     let cwd = std.fs.current_dir().unwrap()
     // tsr は環境変数 TSR（なければ PATH の tsr）、SDK はこのリポジトリの packages/
     let tsr = match std.env.var("TSR") { Some(t) => t, None => String.from("tsr") }
-    Toolchain { tsr: tsr, sdk_dir: format("{}/packages", cwd), build_timeout_ms: 600000, test_timeout_ms: 600000, max_fixes: 3 }
+    Toolchain { tsr: tsr, sdk_dir: format("{}/packages", cwd), build_timeout_ms: 600000, test_timeout_ms: 600000, max_fixes: 3, kura_dir: String.new() }
 }
 
 @test
