@@ -34,8 +34,13 @@ use tsumugi.ai.router.{Link, StageServer}
 
 const RPC_STREAM: u32 = 7
 const ANNOUNCE_STREAM: u32 = 8
+/// ピア情報の削除依頼（PEER-05。CH_CONTROL は p2p-core が自分で処理して捨てるので、アプリの通信路で送る）
+pub const DELETE_REQUEST_STREAM: u32 = 9
 
 /// 承認待ちのインストール
+/// 委譲したビルドの成果物を受け取る大きさの上限（256 MiB）
+pub const MAX_DOWNLOAD: u64 = 268435456
+
 pub struct PendingInstall {
     pub info: AppInfo
     pub repo_dir: String
@@ -323,6 +328,8 @@ impl Node {
 
     /// 委譲先にあるファイルを少しずつ取り寄せる
     fn download(&mut self, from: &NodeId, file: &Hash, size: u64) -> Result[Vec[u8], Error] {
+        // 委譲先が示す大きさを鵜呑みにしない（ビルド成果物の上限）
+        if size > MAX_DOWNLOAD { return Err(tsumugi.common.err.dist("delegate:download-too-large")) }
         let mut data = Vec[u8].new()
         while (data.len() as u64) < size {
             let mut m = MapB.new()
@@ -333,6 +340,7 @@ impl Node {
             let c = match Cbor.decode(resp.as_slice()) { Ok(c) => c, Err(_) => return Err(tsumugi.common.err.dist("delegate:download")) }
             let part = match (c.uint(0), c.bytes(2)) { (Some(t), Some(b)) => if t == dist.D_FILE && !b.is_empty() { b } else { return Err(tsumugi.common.err.dist("delegate:download")) }, _ => return Err(tsumugi.common.err.dist("delegate:download")) }
             data.extend_from_slice(part.as_slice())
+            if data.len() as u64 > size { return Err(tsumugi.common.err.dist("delegate:download-size")) }
         }
         if data.len() as u64 != size { return Err(tsumugi.common.err.dist("delegate:download-size")) }
         Ok(data)
@@ -613,6 +621,13 @@ impl Node {
     fn on_message(&mut self, peer: &NodeId, ch: u8, stream: u32, data: &[]u8) {
         if ch == transport.CH_DIST && stream == ANNOUNCE_STREAM {
             match SignedRecord.decode(data) { Ok(r) => match dist.parse_info(&r) { Some(i) => { if !index_has(&self.index, &i.app) { self.say(format("[app] {} を見つけました（{}）", i.name, i.package)) }; self.index.add(i) }, None => {} }, Err(_) => {} }
+            return
+        }
+        if ch == transport.CH_CONSENSUS && stream == DELETE_REQUEST_STREAM {
+            match SignedRecord.decode(data) {
+                Ok(r) => if r.signer == *peer && self.peers.handle_delete_request(&r) { let _ = self.peers.save(); self.say(format("[peerinfo] {} の依頼でピア情報を削除しました", short(peer))) },
+                Err(_) => {}
+            }
             return
         }
         if stream != RPC_STREAM { return }
