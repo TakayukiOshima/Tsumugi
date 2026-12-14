@@ -105,7 +105,7 @@ src/
     perm.tsr          M04 マニフェストの検証、権限の差分、操作計画の検査規則 R1〜R7
     rank.tsr          M05 計測課題（Freivalds 法・メモリ課題）、観測者・委員の選出、スコア、減衰、公平な待ち行列、貢献の受領証
     sched.tsr         M05 ノード評価の定期処理（存在の告知・計測・委員の合意をエポックごとに回す状態機械）
-    update.tsr        M15 鍵の階層（ルート・次のルート・用途別）、証明書と失効、A/B 面の更新、ネットワーク設定
+    update.tsr        M15 鍵の階層（ルート・次のルート・用途別）、証明書と失効、A/B 面の更新（Kura では ESP の使っていない面に書く）、ネットワーク設定
   ai/
     engine.tsr        M06 推論エンジン（qwen3：GQA・RoPE・q/k の RMSNorm・SwiGLU・MoE、4 ビットのグループ量子化、bf16、スレッド、まとめた先読み）
     tokenizer.tsr     M06 バイト単位の BPE（Qwen の tokenizer.json、前処理の正規表現、特別なトークン）
