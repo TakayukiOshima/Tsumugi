@@ -12,7 +12,7 @@ Tsumugi は、ピュア P2P で結ばれた PC 群の計算資源で大規模言
 必要なもの：Tsurugi コンパイラ `tsr`、clang、libsodium、git（Git との相互運用の試験のみ）。
 
 > **Tsurugi の版について**：Tsumugi は、Tsurugi に追加したアプリのマニフェスト属性（`@app`・`@permission`・`@operation` と `tsr manifest`）、`std.process.Command` の `output`・`std.fs.read_dir`・浮動小数点の数学関数などを使います。
-> [TakayukiOshima/tsurugi](https://github.com/TakayukiOshima/tsurugi) の main（2026-12-01 以降）でビルドした `tsr` を使ってください（`cargo build --release` → `target/release/tsr` を PATH に置くか、環境変数 `TSR` で指定）。
+> [TakayukiOshima/tsurugi](https://github.com/TakayukiOshima/tsurugi) の main（2026-12-01 以降）でビルドした `tsr` を使ってください（`cargo build --release` → `target/release/tsr` を PATH に置くか、環境変数 `TSR` で指定）。2026-12-14 以降の main では、ハッシュ表（SipHash の入力を 8 バイト単位で処理）・`Vec` の初期化・数えるだけの変数の加算が速くなります（ハッシュ値は以前と同じなので、保存したデータとの互換性は変わりません）。
 > `packages/p2p-core` は Fumi（tsurugi リポジトリの `apps/fumi`）と共通のパッケージで、tsurugi リポジトリの `packages/p2p-core` と同じ版です。
 
 ```bash
