@@ -27,6 +27,8 @@ tsr build
 tsr test
 ```
 
+`tsr build --release --static` で静的リンクした 1 つの実行ファイルにできます（libsodium をリンクするので glibc での静的リンクになり、約 2.5 MB）。Tsumugi で作るアプリのようにシステムのライブラリを使わないプログラムは、musl（`musl-tools`）があれば musl で静的リンクされ、100 KB 台になります（Tsurugi の N-P-07）。
+
 ```bash
 python3 tests/e2e.py
 ```
