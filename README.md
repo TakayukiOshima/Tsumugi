@@ -29,6 +29,8 @@ tsr test
 
 `tsr build --release --static` で静的リンクした 1 つの実行ファイルにできます（libsodium をリンクするので glibc での静的リンクになり、約 2.5 MB）。Tsumugi で作るアプリのようにシステムのライブラリを使わないプログラムは、musl（`musl-tools`）があれば musl で静的リンクされ、100 KB 台になります（Tsurugi の N-P-07）。
 
+`tsr build --backend=llvm` のデバッグビルドは DWARF の変数・型の情報を持つので（2026-12-18 以降の main の `tsr`）、`gdb target/debug/tsumugi` で引数・局所変数・構造体や列挙型の値を表示できます（再現可能なビルドのためソースのパスは `<tsumugi>/src/main.tsr` のように記録されるので、ソースを表示するには gdb で `set substitute-path '<tsumugi>' .` を指定します）。
+
 ```bash
 python3 tests/e2e.py
 ```
