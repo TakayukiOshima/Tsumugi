@@ -6,6 +6,7 @@ Tsumugi は、ピュア P2P で結ばれた PC 群の計算資源で大規模言
 - **Linux の上でユーザー空間のプロセスとして**動かすほか、同じソースのまま **Kura の上のサーバとしても動きます**（QEMU、[Kura の上の Tsumugi](https://github.com/TakayukiOshima/tsurugi/blob/main/kura/README.md)）。Kura 上のノードは Linux のノードと P2P でつながってアプリの発見・取得・配布・実行を行い、ビルドと AI 改修は Linux のノードに委譲します（アプリは Kura 用の ELF として受け取り、子プロセスとして動かす）。Tsumugi が Kura に求める機能は `src/core/kura.tsr` に 1 か所に集めています（[Kura に求めるインターフェース](docs/kura-interface.md)）。
 - P2P 層は Fumi と共通の [`p2p-core`](packages/p2p-core/README.md)（Noise XX・UDP 上の信頼性付き転送・Kademlia DHT・NAT 越え・中継）を使います。
 - 実装言語は Tsurugi（`src/` 約 7,100 行、`p2p-core`・`tsumugi-sdk` 約 4,000 行）。C のライブラリは libsodium だけを FFI で使い、`unsafe` は `p2p-core` の `crypto`・`platform` に閉じ込めています。
+- 実装している仕様（構成・アプリモデル・権限・P2P・AI シェル・バージョン管理・コマンド・制限事項）は [Tsumugi 仕様書](docs/spec.md) にまとめています。
 
 ## ビルドと試験
 
